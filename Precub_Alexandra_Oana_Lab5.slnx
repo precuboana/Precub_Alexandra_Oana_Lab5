@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="../RiskClassificationWebAPI/RiskClassificationWebAPI.csproj" />
+  <Project Path="Precub_Alexandra_Oana_Lab5.csproj" />
+</Solution>

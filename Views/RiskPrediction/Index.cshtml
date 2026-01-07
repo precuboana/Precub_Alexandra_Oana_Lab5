@@ -1,0 +1,69 @@
+﻿@model Precub_Alexandra_Oana_Lab5.Models.RiskPredictionViewModel
+
+@{
+    ViewData["Title"] = "Risk Prediction";
+}
+
+<div class="container mt-4">
+    <h2>Risk Prediction Classification</h2>
+    <hr />
+    @if (ViewBag.Error != null)
+    {
+        <div class="alert alert-danger" role="alert">
+            <h4 class="alert-heading">A apărut o eroare!</h4>
+            <p>@ViewBag.Error</p>
+        </div>
+    }
+    <div class="row">
+        <div class="col-md-6">
+            <form asp-action="Index" method="post">
+
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                <div class="form-group mb-3">
+                    <label asp-for="InspectionType" class="control-label fw-bold">Inspection Type</label>
+                    <input asp-for="InspectionType" class="form-control" placeholder="e.g. Canvas, Canvass" />
+                    <span asp-validation-for="InspectionType" class="text-danger"></span>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label asp-for="ViolationDescription" class="control-label fw-bold">Violation Description</label>
+                    <textarea asp-for="ViolationDescription" class="form-control" rows="5" placeholder="Enter description here..."></textarea>
+                    <span asp-validation-for="ViolationDescription" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <button type="submit" class="btn btn-primary">Predict Risk</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="col-md-6">
+            @if (!string.IsNullOrEmpty(Model.PredictedRisk))
+            {
+                <div class="card shadow-sm">
+                    <div class="card-header bg-success text-white">
+                        <h4 class="mb-0">Prediction Result</h4>
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title">Risk Level:</h5>
+                        <p class="display-6 text-center text-primary">
+                            <strong>@Model.PredictedRisk</strong>
+                        </p>
+                        <hr />
+                        <p class="text-muted">
+                            Based on inspection type: <em>@Model.InspectionType</em> <br />
+                            And violation: <em>@Model.ViolationDescription</em>
+                        </p>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
