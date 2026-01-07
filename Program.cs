@@ -1,4 +1,4 @@
-using Precub_Alexandra_Oana_Lab5.Services;
+﻿using Precub_Alexandra_Oana_Lab5.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -9,7 +9,7 @@ builder.Services.AddHttpClient<IRiskPredictionService, RiskPredictionService>(cl
     client.BaseAddress = new Uri("https://localhost:53589");
 }).ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler
 {
-    // Asta permite conexiunea chiar dac? certificatul local e considerat nesigur
+    // Asta permite conexiunea chiar dacă certificatul local e considerat nesigur
     ServerCertificateCustomValidationCallback = (sender, cert, chain, sslPolicyErrors) => true
 });
 
